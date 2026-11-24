@@ -1,6 +1,5 @@
 # SIKURSUS Desktop - Pertemuan 10, 12, 13 (CRUD Peserta, Jasper Report, Report Relasional)
-
-Nama: Surya Dharma | NIM: 241004613201038 | Mata kuliah: Pemrograman Berorientasi Objek
+ | Mata kuliah: Pemrograman Berorientasi Objek
 
 ## Cara menjalankan (NetBeans + Laragon)
 1. Ekstrak zip. NetBeans: File > Open Project > pilih folder ini (project Maven). Tunggu dependency selesai diunduh
@@ -63,6 +62,6 @@ src/main/java/model/{Pendaftaran,Pembayaran,Kelas,Kursus}.java
 src/main/java/view/{Pendaftaran,Pembayaran,LaporanPembayaran,Kelas,Peserta,Dashboard}Frame.java
 src/main/resources/report/*.jrxml       laporan_peserta, laporan_pendaftaran, laporan_pembayaran
 P10_241004613201038_SuryaDharma/        checklist bukti, catatan uji, jawaban cek pemahaman
-P12_241004613201038_SuryaDharma/        checklist Jasper Studio + SQL
-P13_241004613201038_SuryaDharma/        checklist Bukti 1-8, uji end-to-end, SQL bukti
+        checklist Jasper Studio + SQL
+        checklist Bukti 1-8, uji end-to-end, SQL bukti
 ```

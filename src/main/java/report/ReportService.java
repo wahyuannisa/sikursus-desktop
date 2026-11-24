@@ -16,17 +16,7 @@ import net.sf.jasperreports.engine.JasperReport;
 import net.sf.jasperreports.engine.util.JRLoader;
 import net.sf.jasperreports.view.JasperViewer;
 
-/**
- * Service laporan (Pertemuan 12 dan 13).
- *
- * Alur: aplikasi Java -> Map parameter + Connection -> JasperFillManager
- * -> JasperPrint -> JasperViewer / export PDF.
- *
- * Resource report dicari di classpath folder /report/ :
- *   1) nama.jasper (hasil Compile Report di Jaspersoft Studio) - dipakai lebih dulu;
- *   2) nama.jrxml  - cadangan: dikompilasi saat dijalankan bila .jasper tidak ada
- *      atau versinya tidak cocok dengan runtime.
- */
+
 public final class ReportService {
 
     public static final String LAPORAN_PESERTA = "laporan_peserta";
@@ -36,9 +26,7 @@ public final class ReportService {
     private ReportService() {
     }
 
-    // ------------------------------------------------------------------
-    // Inti: muat report + isi dengan parameter
-    // ------------------------------------------------------------------
+    
     private static JasperReport muatReport(String nama) throws Exception {
         try (InputStream in = ReportService.class
                 .getResourceAsStream("/report/" + nama + ".jasper")) {
@@ -81,9 +69,7 @@ public final class ReportService {
                 JOptionPane.ERROR_MESSAGE);
     }
 
-    // ------------------------------------------------------------------
-    // Pertemuan 12 - laporan peserta (tanpa parameter)
-    // ------------------------------------------------------------------
+    
     public static void tampilkanLaporanPeserta() {
         try {
             JasperPrint print = isiLaporan(LAPORAN_PESERTA, new HashMap<String, Object>());
@@ -98,7 +84,7 @@ public final class ReportService {
         }
     }
 
-    /** Ekspor laporan peserta ke PDF (mis. Laporan_Peserta_SIKURSUS.pdf). */
+    
     public static boolean eksporLaporanPesertaPdf(File tujuan) {
         try {
             JasperPrint print = isiLaporan(LAPORAN_PESERTA, new HashMap<String, Object>());
@@ -114,13 +100,11 @@ public final class ReportService {
         }
     }
 
-    // ------------------------------------------------------------------
-    // Pertemuan 13 - laporan pendaftaran dengan parameter ID
-    // ------------------------------------------------------------------
+   
     public static void cetakPendaftaran(int idPendaftaran) {
         try {
             Map<String, Object> params = new HashMap<>();
-            // Key & tipe HARUS sama dengan parameter di laporan_pendaftaran.jrxml
+            
             params.put("P_ID_PENDAFTARAN", idPendaftaran); // java.lang.Integer
             System.out.println("[ReportService] fill " + LAPORAN_PENDAFTARAN
                     + " P_ID_PENDAFTARAN=" + idPendaftaran);
@@ -135,9 +119,7 @@ public final class ReportService {
         }
     }
 
-    // ------------------------------------------------------------------
-    // Pertemuan 13 - laporan pembayaran dengan rentang tanggal
-    // ------------------------------------------------------------------
+    
     private static JasperPrint isiPembayaran(Date awal, Date akhir) throws Exception {
         if (awal == null || akhir == null) {
             throw new IllegalArgumentException("Tanggal awal dan akhir wajib diisi.");
@@ -147,8 +129,8 @@ public final class ReportService {
                     "Tanggal awal tidak boleh setelah tanggal akhir.");
         }
         Map<String, Object> params = new HashMap<>();
-        params.put("P_TANGGAL_AWAL", awal);   // java.sql.Date
-        params.put("P_TANGGAL_AKHIR", akhir); // java.sql.Date
+        params.put("P_TANGGAL_AWAL", awal);   
+        params.put("P_TANGGAL_AKHIR", akhir); 
         return isiLaporan(LAPORAN_PEMBAYARAN, params);
     }
 

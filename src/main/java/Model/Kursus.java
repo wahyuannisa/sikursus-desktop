@@ -1,6 +1,7 @@
 package model;
 
 public class Kursus {
+    private int idKursus;
     private String kode;
     private String nama;
     private String level;
@@ -15,6 +16,14 @@ public class Kursus {
         setNama(nama);
         setLevel(level);
         setBiaya(biaya);
+    }
+
+    public int getIdKursus() {
+        return idKursus;
+    }
+
+    public void setIdKursus(int idKursus) {
+        this.idKursus = idKursus;
     }
 
     public String getKode() {

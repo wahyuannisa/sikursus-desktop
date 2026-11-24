@@ -4,22 +4,8 @@ import java.io.File;
 import net.sf.jasperreports.engine.JasperCompileManager;
 import report.ReportService;
 
-/**
- * Alat bantu Pertemuan 12 & 13: mengompilasi semua .jrxml menjadi .jasper
- * memakai library JasperReports 6.21.5 milik project ini (versi sama dengan
- * runtime, jadi tidak akan terjadi InvalidClass / compatibility error),
- * lalu membuat Laporan_Peserta_SIKURSUS.pdf.
- *
- * Cara pakai (NetBeans): klik kanan file ini > Run File.
- * Hasil:
- *   src/main/resources/report/*.jasper
- *   Laporan_Peserta_SIKURSUS.pdf  (di folder project; butuh MySQL aktif)
- * Setelah itu lakukan Clean and Build.
- *
- * Catatan: untuk panduan dosen, .jasper idealnya dikompilasi di Jaspersoft
- * Studio 6.21.5. File dari class ini setara dan boleh dipakai bila Studio
- * belum tersedia.
- */
+
+
 public class KompilasiReport {
 
     private static final String DIR = "src/main/resources/report/";
